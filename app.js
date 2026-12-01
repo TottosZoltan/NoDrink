@@ -1192,7 +1192,7 @@ if(typeof MutationObserver!=="undefined")new MutationObserver(ms=>{
 {const a0=window.alert.bind(window),c0=window.confirm.bind(window),p0=window.prompt.bind(window);window.alert=m=>a0(trStr(m));window.confirm=m=>c0(trStr(m));window.prompt=(m,d)=>p0(trStr(m),d)}
 
 /* ===== Verzió, frissítés, hibajelentés, gyorsgombok ===== */
-const APP_VER="1.1.1";
+const APP_VER="1.2.0";
 let SWREG=null;
 function showUpd(){if($("updB"))return;const b=document.createElement("button");b.id="updB";b.textContent="Új verzió érhető el – Frissítés";b.style.cssText="position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;padding:14px;border:0;border-radius:14px;background:var(--ok);color:#fff;font:600 15px system-ui;box-shadow:0 4px 16px rgba(0,0,0,.25)";b.onclick=doUpdate;document.body.appendChild(b)}
 async function doUpdate(){try{if(SWREG&&SWREG.waiting)SWREG.waiting.postMessage({type:"SKIP_WAITING"});if(window.caches)for(const k of await caches.keys())await caches.delete(k);if(SWREG)await SWREG.unregister()}catch(e){}location.reload()}

@@ -3,7 +3,7 @@
 Nem kell bankkártya és nem kell Blaze csomag. Az inaktivitási feladatot a GitHub Actions futtatja naponta.
 
 1. **Projekt:** https://console.firebase.google.com → Add project (Analytics nem kell).
-2. **Bejelentkezés:** Build → Authentication → Get started → Sign-in method → *Anonymous* → Enable.
+2. **Bejelentkezés:** Build → Authentication → Get started → Sign-in method → *Email/Password* → Enable (az „Email link" kapcsolót hagyd kikapcsolva).
 3. **Engedélyezett domain:** Authentication → Settings → Authorized domains → Add domain: `FELHASZNALONEV.github.io`.
 4. **Adatbázis:** Build → Firestore Database → Create database → válaszd az EU régiót (pl. `eur3`) → Production mode. Utána *Rules* fül → másold be a `firestore.rules` tartalmát → Publish.
 5. **Webes app:** Project settings (fogaskerék) → General → Your apps → `</>` (Web) → regisztráld → a `firebaseConfig` értékeit írd be a `firebase-config.js`-be.

@@ -1,4 +1,4 @@
-# NoDrink 1.1.1
+# NoDrink 1.2.0
 
 Magyar nyelvű, adatvédelmi szemléletű szokáskövető webapp (PWA). Eredetileg ivásmentes napok követésére készült, de energiaital, cigi, kávé és több más szokás is követhető. Szerver nélkül működik: minden adat a telefonodon marad (`localStorage`), telepíthető a kezdőképernyőre, offline is megy.
 
@@ -78,11 +78,11 @@ Verziót mindig kettő helyen kell növelni: `APP_VER` az `app.js`-ben és `VER`
 ## Felhőmentés (Firebase, opcionális)
 
 - Automatikus mentés a változtatások után (4 mp késleltetéssel), **csak a nyers naplóadatok** (bejegyzések, kezdőnap, cél, napi költés), gzip-pel tömörítve, egy dokumentumban. Nem kerül fel név, PIN, jelszó, téma, elrendezés.
-- Névtelen Firebase-bejelentkezés, csak a felhasználási feltételek elfogadása után kapcsol be. Helyi titkosítás mellett szünetel.
+- Az app használata regisztrációhoz kötött (e-mail + jelszó); más eszközön ugyanazzal a fiókkal belépve a mentés visszaállítható. A felhőmentés a feltételek elfogadása után automatikus. Helyi titkosítás mellett szünetel.
 - **Inaktivitás:** 30 nap után „Itt vagy még?" push értesítés; ha 3 napon belül nem nyitod meg az appot, a felhőadat és a névtelen fiók törlődik (értesítés nélkül a 33. napon). Az app megnyitása jelzésnek számít.
 - Menü → *Felhő és mentés*: be/ki, értesítés engedélyezése, mentés most, visszaállítás, felhőadatok törlése. Menü → *Felhasználási feltételek*.
 - Beállítás ingyen (Spark csomag): lásd `SETUP.md`. Az inaktivitási feladatot a GitHub Actions futtatja (`.github/workflows/inactivity.yml`, `scripts/inactivity.js`), Cloud Functions és Blaze csomag nélkül.
-- Korlát: a névtelen fiók egy telepítéshez kötött; törölt appadat vagy újratelepítés után a régi felhőmentés nem érhető el.
+- Inaktivitás miatti törlésnél a fiók (e-mail-cím) is törlődik.
 
 ## Adatvédelem
 Alapértelmezetten nincs szerver, nincs követés, nincs hirdetés. Az adatok a készüléken vannak, felhőmentés csak külön hozzájárulással; a mentést, átvitelt és riportot te indítod. Titkosítás bekapcsolása után a jelszó nélkül az adatok nem olvashatók, elfelejtett jelszó nem állítható vissza.
@@ -93,6 +93,10 @@ Alapértelmezetten nincs szerver, nincs követés, nincs hirdetés. Az adatok a 
 - Valódi telefonon az eszközök és böngészők széles körén további tesztelés.
 
 ## Változásnapló
+
+**1.2.0** – Kötelező regisztráció és belépés (e-mail + jelszó, jelszó-visszaállítás), több eszközös elérés, teljes felhasználási feltételek és adatkezelési tájékoztató (saját felelősség, MI-vel fejlesztett app, 16+), fiók- és adattörlés.
+
+**1.1.2** – Firebase-projekt (nodrink-app) beállításainak beépítése.
 
 **1.1.1** – Ingyenes (Spark) megoldás: az inaktivitási értesítést és törlést GitHub Actions végzi Cloud Functions helyett.
 
