@@ -1192,7 +1192,7 @@ if(typeof MutationObserver!=="undefined")new MutationObserver(ms=>{
 {const a0=window.alert.bind(window),c0=window.confirm.bind(window),p0=window.prompt.bind(window);window.alert=m=>a0(trStr(m));window.confirm=m=>c0(trStr(m));window.prompt=(m,d)=>p0(trStr(m),d)}
 
 /* ===== Verzió, frissítés, hibajelentés, gyorsgombok ===== */
-const APP_VER="2026.12.01-b";
+const APP_VER="1.0.0";
 let SWREG=null;
 function showUpd(){if($("updB"))return;const b=document.createElement("button");b.id="updB";b.textContent="Új verzió érhető el – Frissítés";b.style.cssText="position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;padding:14px;border:0;border-radius:14px;background:var(--ok);color:#fff;font:600 15px system-ui;box-shadow:0 4px 16px rgba(0,0,0,.25)";b.onclick=doUpdate;document.body.appendChild(b)}
 async function doUpdate(){try{if(SWREG&&SWREG.waiting)SWREG.waiting.postMessage({type:"SKIP_WAITING"});if(window.caches)for(const k of await caches.keys())await caches.delete(k);if(SWREG)await SWREG.unregister()}catch(e){}location.reload()}
@@ -1244,6 +1244,16 @@ $("dpQ").oninput=draw;
 const nv=x=>parseFloat(String($(x).value).replace(",","."))||0;
 o.querySelector("#dnAdd").onclick=()=>{const n=$("dnN").value.trim(),ml=nv("dnM");if(!n||ml<=0){toast("Név és ml szükséges");return}const r=[n,"egyéb",ml,nv("dnS"),nv("dnK"),Math.round(nv("dnP")),0];db.push(r);((store.dbx=store.dbx||{})[m]=store.dbx[m]||[]).push(r.slice());persist();["dnN","dnM","dnS","dnK","dnP"].forEach(k=>$(k).value="");draw();renderDb();toast("Tétel hozzáadva")};draw()}
 const TOOLS={about:openAbout,trend:openTrend,rew:openRew,dbp:openDbp};
+
+/* ===== Napi költés kalkulátor ===== */
+function lastActiveWeekCost(){const w0=monOf(),wk=s=>{let t=0;for(let i=0;i<7;i++){const d=addD(s,i);if(d>todayS())break;const e=data.days[d];if(e&&e.s==="i")t+=e.cost||0}return t};
+for(let k=1;k<=104;k++){const t=wk(addD(w0,-7*k));if(t>0)return Math.round(t/7)}const t=wk(w0);return t>0?Math.round(t/7):0}
+function autoCostApply(){if(!data.profile.autoCost)return;const c=lastActiveWeekCost();if(c>0&&c!==data.profile.cost){data.profile.cost=c;persist()}}
+function setCost(c,msg){data.profile.cost=c;$("cost").value=c;persist();renderTop();renderProf();toast(msg+ft(c))}
+$("costCalc").onclick=()=>{const c=lastActiveWeekCost();if(!c){toast("Nincs elég költés-adat egy hétből");return}setCost(c,"Napi költés: ")};
+$("weekCalc").onclick=()=>{const w=parseInt($("weekAmt").value.replace(/\D/g,""),10)||0;if(w<=0){toast("Add meg a heti összeget");return}setCost(Math.round(w/7),"Napi költés: ")};
+$("autoCost").onchange=()=>{data.profile.autoCost=$("autoCost").checked;autoCostApply();persist();renderTop();renderProf()};
+{const _rt2=renderTop;renderTop=function(){autoCostApply();_rt2.apply(this,arguments)};const _rp=renderProf;renderProf=function(){_rp.apply(this,arguments);$("autoCost").checked=!!data.profile.autoCost;$("cost").disabled=!!data.profile.autoCost}}
 function boot(){
 applyDbo();renderMenus();applyTheme();applyLite();applyA11y();applyLang();
 setMode(store.mode,true);

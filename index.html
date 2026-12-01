@@ -195,8 +195,11 @@
     <summary id="ptrk"></summary>
     <label for="goalSel">Célom (ivásmentes napok egymás után)</label>
     <select id="goalSel"><option value="0">Nincs cél</option><option value="7">7 nap</option><option value="14">14 nap</option><option value="30">30 nap</option><option value="60">60 nap</option><option value="90">90 nap</option><option value="180">180 nap</option><option value="365">365 nap</option></select>
-    <label for="cost">Átlagos napi költésem, amikor ittam (Ft)</label>
+    <label for="cost">Átlagos napi költés (Ft)</label>
     <input id="cost" type="text" inputmode="numeric" placeholder="pl. 2500" autocomplete="off">
+    <label style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="autoCost"> Automatikus: az utolsó aktív hét költése ÷ 7</label>
+    <div class="row"><button id="costCalc">Kiszámolás az utolsó aktív hétből</button></div>
+    <div class="row"><input id="weekAmt" inputmode="numeric" placeholder="Heti költés (Ft)"><button id="weekCalc">Heti összeg ÷ 7</button></div>
     <label for="limD">Heti keret: legfeljebb ennyi ivós nap</label>
     <select id="limD"><option value="0">Nincs keret</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
     <label for="limQ">Heti keret: legfeljebb ennyi adag</label>
