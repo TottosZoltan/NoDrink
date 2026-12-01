@@ -363,7 +363,7 @@ $("period").onchange=renderStats;
 
 /* Profil */
 function renderProf(){
-  $("name").value=store.name;$("theme").value=store.theme;$("ptrk").textContent="Beállítások – "+C().label;$("cost").value=data.profile.cost||"";$("limD").value=String(data.profile.limD||0);$("limQ").value=data.profile.limQ||"";$("alts").value=(data.profile.alts||[]).join("\n");$("sgn").value=data.profile.sgN||"";$("sga").value=data.profile.sgA||"";$("oldQ").value=data.profile.oldQ||"";$("oldC").value=data.profile.oldC||"";$("plans").value=(data.profile.plans||[]).join("\n");renderSnaps();renderTrk();renderPsum();renderProfX();$("pinst").textContent=store.pin?"PIN be van állítva.":"Nincs PIN beállítva.";
+  $("name").value=store.name;$("theme").value=store.theme;$("ptrk").textContent="Profilom – "+C().label;$("cost").value=data.profile.cost||"";$("limD").value=String(data.profile.limD||0);$("limQ").value=data.profile.limQ||"";$("alts").value=(data.profile.alts||[]).join("\n");$("sgn").value=data.profile.sgN||"";$("sga").value=data.profile.sgA||"";$("oldQ").value=data.profile.oldQ||"";$("oldC").value=data.profile.oldC||"";$("plans").value=(data.profile.plans||[]).join("\n");renderSnaps();renderTrk();renderPsum();renderProfX();$("pinst").textContent=store.pin?"PIN be van állítva.":"Nincs PIN beállítva.";
   $("goalSel").value=String(data.profile.goal);
   const n=Object.keys(data.days).length;
   $("psum").textContent="Követés kezdete: "+firstDay()+" · rögzített napok: "+n;
@@ -1007,21 +1007,22 @@ function onbDone(){
 }
 
 /* Menü, felugró oldalak (sheet), intro és skeleton */
-const MENU=[
- {k:["cSet"],t:"Beállítások (célok, keretek, költség)"},{k:["trkc"],t:"Követések kezelése"},{k:["cLib","cMy","cUni"],t:"Italok és tételek"},
- {k:["cApp"],t:"Megjelenés és nyelv"},{k:["cSec"],t:"Biztonság és titkosítás"},{k:["snapc"],t:"Biztonsági mentések"},{k:["cDat"],t:"Adatok, riport, átvitel"},
- {p:"stats",t:"Részletes statisztika"},{a:"intro",t:"Bemutató újra"},{a:"trend",t:"Trendek (grafikonok)"},{a:"rew",t:"Jutalmak"},{a:"dbp",t:"Árak és adatbázis"},{a:"about",t:"Verzió, formátum, hibajelentés"}
+const MG=[
+ {g:"Profil és követések",i:[{p:"prof",t:"Profil és célok",d:"Név, cél, napi költés, keretek"},{k:["trkc"],t:"Követések kezelése",d:"Alkohol, energiaital és új szokások"}]},
+ {g:"Testreszabás",i:[{a:"homeEdit",t:"Kezdőlap elrendezése",d:"Kártyák ki-be, sorrend, méret"},{k:["cApp"],t:"Megjelenés és nyelv",d:"Téma, betűméret, nyelv, animációk"},{k:["cLib","cMy"],t:"Italok és saját tételek",d:"Italkönyvtár és beépített adatbázis"},{a:"dbp",t:"Árak és adatbázis",d:"Saját árak, új tételek"},{k:["cUni"],t:"Mértékegységek",d:"pl. korsó = 500 ml"},{k:["cLook"],t:"Szín és számlálók",d:"Követés színe, saját számlálók"},{a:"rew",t:"Jutalmak",d:"Megspórolt pénzből"}]},
+ {g:"Tervezés és napló",i:[{k:["chkc"],t:"Napi check-in",d:"Reggeli és esti kérdések",ad:1,f:()=>renderChk()},{k:["chalc"],t:"Kihívás",d:"Napi feladatok",ad:1,f:()=>renderChal()},{k:["planc"],t:"Alkalmak (tervezés)",d:"Közelgő nehéz helyzetek",ad:1,f:()=>renderEvents()},{k:["reflc"],t:"Esti reflexiók",d:"Visszatekintés",ad:1,f:()=>renderRefl()}]},
+ {g:"Elemzés",i:[{p:"stats",t:"Részletes statisztika",d:"Időszakok, összevetés"},{a:"trend",t:"Trendek",d:"Havi és éves grafikonok"},{k:["yrc"],t:"Év áttekintése",d:"Az egész év napokra bontva",ad:1,f:()=>renderYear()},{k:["srcc"],t:"Napló keresése",d:"Keresés a bejegyzésekben",ad:1,f:()=>renderLog()}]},
+ {g:"Adatok és biztonság",i:[{a:"cloud",t:"Fiók és felhőmentés",d:"Belépés, automatikus mentés, törlés"},{k:["snapc"],t:"Biztonsági mentések",d:"Automatikus pillanatképek"},{k:["cDat"],t:"Adatok, riport, átvitel",d:"Export, import, nyomtatható riport"},{k:["cSec"],t:"Biztonság és titkosítás",d:"PIN-kód, jelszavas titkosítás"}]},
+ {g:"Információ",i:[{a:"intro",t:"Bemutató újra",d:"Az app rövid bemutatása"},{a:"about",t:"Verzió és hibajelentés",d:"Frissítés, formátumok, diagnosztika"},{a:"terms",t:"Felhasználási feltételek",d:"Adatkezelés, felelősség"}]}
 ];
-const AMENU=[
- {k:["chkc"],t:"Napi check-in",f:()=>renderChk()},{k:["chalc"],t:"Kihívás",f:()=>renderChal()},{k:["yrc"],t:"Év áttekintése",f:()=>renderYear()},
- {k:["srcc"],t:"Napló keresése",f:()=>renderLog()},{k:["planc"],t:"Alkalmak (tervezés)",f:()=>renderEvents()},{k:["reflc"],t:"Esti reflexiók",f:()=>renderRefl()}
-];
+const ALLM=MG.flatMap(g=>g.i);
 let shCards=[];
-const mrows=(L,l)=>L.map((m,i)=>`<button class="mrow" data-l="${l}" data-i="${i}"><span>${m.t}</span><span>›</span></button>`).join("");
+const mrow=(m,i)=>`<button class="mrow" data-i="${i}"><span><b>${m.t}</b><small>${m.d||""}</small></span><span>›</span></button>`;
+const mgrp=(g,all)=>`<section class="mgrp"><h3>${g.g}</h3>${g.i.map(m=>mrow(m,all.indexOf(m))).join("")}</section>`;
 function renderMenus(){
-  $("pmenu").innerHTML="<h2>Menü</h2>"+mrows(MENU,"m");
-  $("amenu").innerHTML="<h2>Továbbiak</h2>"+mrows(AMENU,"a");
-  $("dmenu").innerHTML='<p class="mute" style="margin:0 0 4px">Felvitel</p>'+mrows(AMENU,"a")+'<p class="mute" style="margin:14px 0 4px">Profil és beállítások</p>'+mrows(MENU,"m");
+  $("pmenu").innerHTML='<button class="mrow big" data-open="1"><span><b>Teljes menü</b><small>Testreszabás, adatok, mentés, fiók, súgó</small></span><span>›</span></button>';
+  $("amenu").innerHTML="<h2>Továbbiak</h2>"+MG[2].i.map(m=>mrow(m,ALLM.indexOf(m))).join("");
+  $("dmenu").innerHTML=MG.map(g=>mgrp(g,ALLM)).join("");
 }
 function openSheet(m){
   closeSheet();
@@ -1035,18 +1036,19 @@ function closeSheet(){
   $("sheet").classList.add("hidden");
 }
 function closeDrawer(){$("drawer").classList.add("hidden")}
-function menuGo(l,i){
-  const m=(l==="a"?AMENU:MENU)[i];closeDrawer();
+function menuGo(i){
+  const m=ALLM[i];closeDrawer();
   if(m.p){showTab(m.p);return}
   if(m.a==="intro"){playIntro();return}
   if(m.a&&TOOLS[m.a]){TOOLS[m.a]();return}
-  if(l==="a"&&curT!=="add")showTab("add");
+  if(m.ad&&curT!=="add")showTab("add");
   openSheet(m);
 }
-function openMenu(k){const m=MENU.find(x=>x.k&&x.k.includes(k));if(m){closeDrawer();openSheet(m)}}
-const menuClick=e=>{const b=e.target.closest&&e.target.closest("[data-l]");if(b)menuGo(b.dataset.l,+b.dataset.i)};
+function openMenu(k){if(["cSet","cLim","cAlt"].includes(k)){closeDrawer();showTab("prof");return}const m=ALLM.find(x=>x.k&&x.k.includes(k));if(m){closeDrawer();openSheet(m)}}
+const openDrawer=()=>{renderMenus();$("drawer").classList.remove("hidden");$("dmenu").scrollTop=0};
+const menuClick=e=>{const t=e.target.closest&&e.target.closest("button");if(!t)return;if(t.dataset.open)openDrawer();else if(t.dataset.i!==undefined)menuGo(+t.dataset.i)};
 $("pmenu").onclick=menuClick;$("amenu").onclick=menuClick;$("dmenu").onclick=menuClick;
-$("menuB").onclick=()=>{renderMenus();$("drawer").classList.remove("hidden")};
+$("menuB").onclick=openDrawer;
 $("dX").onclick=closeDrawer;
 $("drawer").onclick=e=>{if(e.target===$("drawer"))closeDrawer()};
 $("shBack").onclick=()=>closeSheet();
@@ -1192,9 +1194,9 @@ if(typeof MutationObserver!=="undefined")new MutationObserver(ms=>{
 {const a0=window.alert.bind(window),c0=window.confirm.bind(window),p0=window.prompt.bind(window);window.alert=m=>a0(trStr(m));window.confirm=m=>c0(trStr(m));window.prompt=(m,d)=>p0(trStr(m),d)}
 
 /* ===== Verzió, frissítés, hibajelentés, gyorsgombok ===== */
-const APP_VER="1.2.0";
+const APP_VER="1.3.0";
 let SWREG=null;
-function showUpd(){if($("updB"))return;const b=document.createElement("button");b.id="updB";b.textContent="Új verzió érhető el – Frissítés";b.style.cssText="position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;padding:14px;border:0;border-radius:14px;background:var(--ok);color:#fff;font:600 15px system-ui;box-shadow:0 4px 16px rgba(0,0,0,.25)";b.onclick=doUpdate;document.body.appendChild(b)}
+function showUpd(){if($("updB"))return;const b=document.createElement("button");b.id="updB";b.textContent="Új verzió érhető el – Frissítés";b.style.cssText="position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;padding:14px;border:0;border-radius:var(--r-md);background:var(--ok);color:#fff;font:600 15px system-ui;box-shadow:0 4px 16px rgba(0,0,0,.25)";b.onclick=doUpdate;document.body.appendChild(b)}
 async function doUpdate(){try{if(SWREG&&SWREG.waiting)SWREG.waiting.postMessage({type:"SKIP_WAITING"});if(window.caches)for(const k of await caches.keys())await caches.delete(k);if(SWREG)await SWREG.unregister()}catch(e){}location.reload()}
 function diagInfo(){return{app:"NoDrink",version:APP_VER,time:new Date().toISOString(),ua:navigator.userAgent,screen:screen.width+"x"+screen.height+"@"+devicePixelRatio,standalone:matchMedia("(display-mode: standalone)").matches||navigator.standalone===true,online:navigator.onLine,sw:!!(SWREG&&SWREG.active),swWaiting:!!(SWREG&&SWREG.waiting),lang:store.lang||"hu",theme:store.theme,mode:store.mode,pinSet:!!store.pin,encrypted:!!ckey,reducedMotion:REDUCED,trackers:Object.keys(store.t).length,editWindowDays:EDIT_DAYS,errors:ERRS.slice(-10)}}
 const ERRS=[];addEventListener("error",e=>ERRS.push(String(e.message).slice(0,160)+" @"+(e.lineno||"")));addEventListener("unhandledrejection",e=>ERRS.push("promise: "+String(e.reason).slice(0,160)));
@@ -1243,7 +1245,7 @@ o.querySelectorAll("[data-i]").forEach(inp=>inp.onchange=()=>{const r=db[+inp.da
 $("dpQ").oninput=draw;
 const nv=x=>parseFloat(String($(x).value).replace(",","."))||0;
 o.querySelector("#dnAdd").onclick=()=>{const n=$("dnN").value.trim(),ml=nv("dnM");if(!n||ml<=0){toast("Név és ml szükséges");return}const r=[n,"egyéb",ml,nv("dnS"),nv("dnK"),Math.round(nv("dnP")),0];db.push(r);((store.dbx=store.dbx||{})[m]=store.dbx[m]||[]).push(r.slice());persist();["dnN","dnM","dnS","dnK","dnP"].forEach(k=>$(k).value="");draw();renderDb();toast("Tétel hozzáadva")};draw()}
-const TOOLS={about:openAbout,trend:openTrend,rew:openRew,dbp:openDbp};
+const TOOLS={about:openAbout,trend:openTrend,rew:openRew,dbp:openDbp,homeEdit:()=>{showTab("home");if(!hed)$("hedB").click()}};
 
 /* ===== Napi költés kalkulátor ===== */
 function lastActiveWeekCost(){const w0=monOf(),wk=s=>{let t=0;for(let i=0;i<7;i++){const d=addD(s,i);if(d>todayS())break;const e=data.days[d];if(e&&e.s==="i")t+=e.cost||0}return t};

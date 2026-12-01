@@ -18,7 +18,7 @@
 </head>
 <body>
 <div id="splash" aria-hidden="true"><div class="spl"><svg viewBox="0 0 512 512" width="96" height="96" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f5a45"/><stop offset="1" stop-color="#5fbf97"/></linearGradient><linearGradient id="ls2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a5c"/><stop offset="1" stop-color="#ef5a3c"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#lg2)"/><path d="M158 262H354L338 398Q336 416 318 416H194Q176 416 174 398Z" fill="#fff" opacity=".4"/><path d="M146 140H366L340 398Q338 420 316 420H196Q174 420 172 398Z" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-width="22" stroke-linejoin="round"/><line x1="104" y1="104" x2="408" y2="408" stroke="#1f5a45" stroke-width="58" stroke-linecap="round"/><line x1="104" y1="104" x2="408" y2="408" stroke="url(#ls2)" stroke-width="36" stroke-linecap="round"/></svg><div class="t">NoDrink</div><p>Egy nap egyszerre.</p><div class="splbar"><i></i></div></div></div>
-<div id="skel" class="hidden" aria-hidden="true"><div class="skw"><div class="sk" style="height:34px;width:150px;margin-bottom:14px"></div><div class="sk" style="height:44px;border-radius:999px;margin-bottom:16px"></div><div class="sk" style="height:250px;border-radius:22px;margin-bottom:16px"></div><div class="skg"><div class="sk" style="height:96px"></div><div class="sk" style="height:96px"></div></div><div class="sk" style="height:150px;margin-top:12px"></div></div></div>
+<div id="skel" class="hidden" aria-hidden="true"><div class="skw"><div class="sk" style="height:34px;width:150px;margin-bottom:14px"></div><div class="sk" style="height:44px;border-radius:var(--r-pill);margin-bottom:16px"></div><div class="sk" style="height:250px;border-radius:var(--r-lg);margin-bottom:16px"></div><div class="skg"><div class="sk" style="height:96px"></div><div class="sk" style="height:96px"></div></div><div class="sk" style="height:150px;margin-top:12px"></div></div></div>
 <div class="sheet hidden" id="sheet"><div class="sheetc"><div class="sheeth"><button class="mini" id="shBack">‹ Vissza</button><b id="shT"></b></div><div id="shB"></div></div></div>
 <div class="drawer hidden" id="drawer"><div class="dpanel"><div class="sheeth"><b>Menü</b><button class="mini" id="dX" aria-label="Bezárás" style="margin-left:auto">×</button></div><div id="dmenu"></div></div></div>
 <div class="bg"><i></i><i></i></div>
@@ -152,13 +152,38 @@
 <section id="p-prof" class="hidden">
   <div class="card hidden" id="bk"></div>
   <div class="card" id="psum2"></div>
-  <div class="card" id="pmenu"></div>
-  <div id="pstore" class="hidden">
+  <div id="pmenu" class="pmenu"></div>
+  <div class="card" id="cSet"><h2 id="ptrk"></h2>
+  <label for="name">Neved</label>
+  <input id="name" placeholder="Opcionális" autocomplete="off">
+    <label for="goalSel">Célom (ivásmentes napok egymás után)</label>
+    <select id="goalSel"><option value="0">Nincs cél</option><option value="7">7 nap</option><option value="14">14 nap</option><option value="30">30 nap</option><option value="60">60 nap</option><option value="90">90 nap</option><option value="180">180 nap</option><option value="365">365 nap</option></select>
+    <label for="cost">Átlagos napi költés (Ft)</label>
+    <input id="cost" type="text" inputmode="numeric" placeholder="pl. 2500" autocomplete="off">
+    <label style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="autoCost"> Automatikus: az utolsó aktív hét költése ÷ 7</label>
+    <div class="row"><button id="costCalc">Kiszámolás az utolsó aktív hétből</button></div>
+    <div class="row"><input id="weekAmt" inputmode="numeric" placeholder="Heti költés (Ft)"><button id="weekCalc">Heti összeg ÷ 7</button></div>
+</div>
+<details class="card" id="cLim"><summary>Keretek és megtakarítás</summary>
+    <label for="limD">Heti keret: legfeljebb ennyi ivós nap</label>
+    <select id="limD"><option value="0">Nincs keret</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
+    <label for="limQ">Heti keret: legfeljebb ennyi adag</label>
+    <input id="limQ" type="text" inputmode="numeric" placeholder="pl. 8 (üresen: nincs keret)" autocomplete="off">
+    <label for="sgn">Megtakarítási cél neve</label><input id="sgn" placeholder="pl. Nyaralás" autocomplete="off">
+    <label for="sga">Megtakarítási cél összege (Ft)</label><input id="sga" inputmode="numeric" placeholder="pl. 80000" autocomplete="off">
+    <label for="oldQ">Régi szokásom: adag hetente</label><input id="oldQ" inputmode="numeric" placeholder="pl. 14" autocomplete="off">
+    <label for="oldC">Régi szokásom: költés hetente (Ft)</label><input id="oldC" inputmode="numeric" placeholder="pl. 9000" autocomplete="off">
+</details>
+<details class="card" id="cAlt"><summary>Alternatívák és tervek</summary>
+    <label for="alts">Mit csinálsz ivás helyett? (soronként egy)</label>
+    <textarea id="alts" rows="4"></textarea>
+    <label for="plans">Ha–akkor tervek (soronként egy, pl. „Ha stresszes vagyok, akkor sétálok”)</label><textarea id="plans" rows="4"></textarea>
+</details>
+    <p class="mute" id="psum" style="margin-top:12px"></p>
+<div id="pstore" class="hidden">
   <details class="card" id="cApp">
     <summary>Megjelenés és nyelv</summary>
     <div class="row" style="margin:0 0 6px"><button id="liteB">Egyszerű nézet</button></div>
-    <label for="name">Neved</label>
-    <input id="name" placeholder="Opcionális" autocomplete="off">
     <label for="lang">Nyelv / Language</label>
     <select id="lang"><option value="hu">Magyar</option><option value="en">English</option></select>
     <label for="fsz">Betűméret</label>
@@ -191,34 +216,14 @@
     <input id="kname" class="hidden" placeholder="A követés neve" style="margin-top:8px" autocomplete="off">
     <button class="main" id="kadd" style="margin-top:10px">Hozzáadás</button>
   </details>
-  <details class="card" id="cSet">
-    <summary id="ptrk"></summary>
-    <label for="goalSel">Célom (ivásmentes napok egymás után)</label>
-    <select id="goalSel"><option value="0">Nincs cél</option><option value="7">7 nap</option><option value="14">14 nap</option><option value="30">30 nap</option><option value="60">60 nap</option><option value="90">90 nap</option><option value="180">180 nap</option><option value="365">365 nap</option></select>
-    <label for="cost">Átlagos napi költés (Ft)</label>
-    <input id="cost" type="text" inputmode="numeric" placeholder="pl. 2500" autocomplete="off">
-    <label style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="autoCost"> Automatikus: az utolsó aktív hét költése ÷ 7</label>
-    <div class="row"><button id="costCalc">Kiszámolás az utolsó aktív hétből</button></div>
-    <div class="row"><input id="weekAmt" inputmode="numeric" placeholder="Heti költés (Ft)"><button id="weekCalc">Heti összeg ÷ 7</button></div>
-    <label for="limD">Heti keret: legfeljebb ennyi ivós nap</label>
-    <select id="limD"><option value="0">Nincs keret</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
-    <label for="limQ">Heti keret: legfeljebb ennyi adag</label>
-    <input id="limQ" type="text" inputmode="numeric" placeholder="pl. 8 (üresen: nincs keret)" autocomplete="off">
-    <label for="alts">Mit csinálsz ivás helyett? (soronként egy)</label>
-    <textarea id="alts" rows="4"></textarea>
-    <label for="sgn">Megtakarítási cél neve</label><input id="sgn" placeholder="pl. Nyaralás" autocomplete="off">
-    <label for="sga">Megtakarítási cél összege (Ft)</label><input id="sga" inputmode="numeric" placeholder="pl. 80000" autocomplete="off">
-    <label for="oldQ">Régi szokásom: adag hetente</label><input id="oldQ" inputmode="numeric" placeholder="pl. 14" autocomplete="off">
-    <label for="oldC">Régi szokásom: költés hetente (Ft)</label><input id="oldC" inputmode="numeric" placeholder="pl. 9000" autocomplete="off">
-    <label for="plans">Ha–akkor tervek (soronként egy, pl. „Ha stresszes vagyok, akkor sétálok”)</label><textarea id="plans" rows="4"></textarea>
+<details class="card" id="cLook"><summary>Szín és saját számlálók</summary>
     <label for="tcol">Szín</label>
     <select id="tcol"><option value="">Automatikus</option><option value="alc">Zöld</option><option value="ene">Kék</option><option value="p1">Lila</option><option value="p2">Borostyán</option><option value="p3">Zöldeskék</option><option value="p4">Rózsaszín</option></select>
     <label for="cnn">Saját számláló (pl. „Új munka kezdete”)</label>
     <div class="two"><input id="cnn" placeholder="Felirat" autocomplete="off"><input id="cnd" type="date"></div>
     <button class="main" id="cnadd" style="margin-top:10px">Számláló hozzáadása</button>
     <div id="cnl"></div>
-    <p class="mute" id="psum" style="margin-top:12px"></p>
-  </details>
+</details>
   <details class="card" id="cLib">
     <summary id="libh">Italok</summary>
     <p class="mute">Vidd fel az italaidat egyszer, a napi rögzítésnél pedig csak kiválasztod őket. Ezekből készül a részletes statisztika.</p>

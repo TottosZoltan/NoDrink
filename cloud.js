@@ -61,5 +61,5 @@ function openCloud(){const o=ovBox('<h2>Fiók és felhőmentés</h2><p>'+esc(CL.
 const on=o.querySelector("#clOn");on.checked=!!(store.cloud&&store.cloud.on);on.onchange=()=>{store.cloud=Object.assign(store.cloud||{},{on:on.checked});persist();cloudSt();if(on.checked)cloudSave()};
 o.querySelector("#clPush").onclick=enablePush;o.querySelector("#clNow").onclick=()=>cloudOn()?cloudSave():toast("Előbb kapcsold be a felhőmentést");o.querySelector("#clRes").onclick=cloudRestore;o.querySelector("#clWipe").onclick=cloudWipe;o.querySelector("#clOut").onclick=logout;o.querySelector("#clDel").onclick=accDelete;o.querySelector("#clTerms").onclick=()=>openTerms();cloudSt()}
 TOOLS.cloud=openCloud;TOOLS.terms=()=>openTerms();
-MENU.push({a:"cloud",t:"Fiók és felhőmentés"},{a:"terms",t:"Felhasználási feltételek"});renderMenus();
+renderMenus();
 gateCheck();

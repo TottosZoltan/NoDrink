@@ -1,4 +1,4 @@
-# NoDrink 1.2.0
+# NoDrink 1.3.0
 
 Magyar nyelvű, adatvédelmi szemléletű szokáskövető webapp (PWA). Eredetileg ivásmentes napok követésére készült, de energiaital, cigi, kávé és több más szokás is követhető. Szerver nélkül működik: minden adat a telefonodon marad (`localStorage`), telepíthető a kezdőképernyőre, offline is megy.
 
@@ -93,6 +93,8 @@ Alapértelmezetten nincs szerver, nincs követés, nincs hirdetés. Az adatok a 
 - Valódi telefonon az eszközök és böngészők széles körén további tesztelés.
 
 ## Változásnapló
+
+**1.3.0** – Átláthatóbb felépítés: a Profil csak a profilról szól (név, cél, napi költés, keretek, alternatívák), egy gombbal elérhető a csoportokra osztott teljes menü (Profil és követések, Testreszabás, Tervezés és napló, Elemzés, Adatok és biztonság, Információ); egységes lekerekítések és elrendezés (design tokenek), csúszás elleni CSS-szabályok.
 
 **1.2.0** – Kötelező regisztráció és belépés (e-mail + jelszó, jelszó-visszaállítás), több eszközös elérés, teljes felhasználási feltételek és adatkezelési tájékoztató (saját felelősség, MI-vel fejlesztett app, 16+), fiók- és adattörlés.
 
