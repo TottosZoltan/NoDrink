@@ -1,4 +1,4 @@
-# NoDrink 1.0
+# NoDrink 1.1.1
 
 Magyar nyelvű, adatvédelmi szemléletű szokáskövető webapp (PWA). Eredetileg ivásmentes napok követésére készült, de energiaital, cigi, kávé és több más szokás is követhető. Szerver nélkül működik: minden adat a telefonodon marad (`localStorage`), telepíthető a kezdőképernyőre, offline is megy.
 
@@ -75,8 +75,17 @@ Verziót mindig kettő helyen kell növelni: `APP_VER` az `app.js`-ben és `VER`
 - **Verziószám és frissítésjelző** („Frissítés" gomb), nincs szükség erőltetett újratöltésre.
 - **Hibajelentő:** adatok nélküli diagnosztika (verzió, böngésző, beállítások, utolsó hibák) mentése fájlba.
 
+## Felhőmentés (Firebase, opcionális)
+
+- Automatikus mentés a változtatások után (4 mp késleltetéssel), **csak a nyers naplóadatok** (bejegyzések, kezdőnap, cél, napi költés), gzip-pel tömörítve, egy dokumentumban. Nem kerül fel név, PIN, jelszó, téma, elrendezés.
+- Névtelen Firebase-bejelentkezés, csak a felhasználási feltételek elfogadása után kapcsol be. Helyi titkosítás mellett szünetel.
+- **Inaktivitás:** 30 nap után „Itt vagy még?" push értesítés; ha 3 napon belül nem nyitod meg az appot, a felhőadat és a névtelen fiók törlődik (értesítés nélkül a 33. napon). Az app megnyitása jelzésnek számít.
+- Menü → *Felhő és mentés*: be/ki, értesítés engedélyezése, mentés most, visszaállítás, felhőadatok törlése. Menü → *Felhasználási feltételek*.
+- Beállítás ingyen (Spark csomag): lásd `SETUP.md`. Az inaktivitási feladatot a GitHub Actions futtatja (`.github/workflows/inactivity.yml`, `scripts/inactivity.js`), Cloud Functions és Blaze csomag nélkül.
+- Korlát: a névtelen fiók egy telepítéshez kötött; törölt appadat vagy újratelepítés után a régi felhőmentés nem érhető el.
+
 ## Adatvédelem
-Nincs szerver, nincs követés, nincs hirdetés. Az adatok csak a készüléken vannak; a mentést, átvitelt és riportot te indítod. Titkosítás bekapcsolása után a jelszó nélkül az adatok nem olvashatók, elfelejtett jelszó nem állítható vissza.
+Alapértelmezetten nincs szerver, nincs követés, nincs hirdetés. Az adatok a készüléken vannak, felhőmentés csak külön hozzájárulással; a mentést, átvitelt és riportot te indítod. Titkosítás bekapcsolása után a jelszó nélkül az adatok nem olvashatók, elfelejtett jelszó nem állítható vissza.
 
 ## Ismert hiányok / tervek
 - **Segítség oldal** magyar segélyvonalakkal és szakemberhez fordulási tájékoztatóval (az SOS gombról is elérhetően). A számokat beépítés előtt ellenőrizni kell.
@@ -84,5 +93,9 @@ Nincs szerver, nincs követés, nincs hirdetés. Az adatok csak a készüléken 
 - Valódi telefonon az eszközök és böngészők széles körén további tesztelés.
 
 ## Változásnapló
+
+**1.1.1** – Ingyenes (Spark) megoldás: az inaktivitási értesítést és törlést GitHub Actions végzi Cloud Functions helyett.
+
+**1.1.0** – Firebase felhőmentés (automatikus, csak nyers adat), felhasználási feltételek az appban, inaktivitási értesítés és automatikus törlés (30 + 3 nap).
 
 **1.0.0** – Rolling 60 napos szerkesztési ablak; gyorsgombok; frissítésjelző és verziószám; hibajelentő; trend-grafikonok; ár- és adatbázis-szerkesztés; jutalmak; magyar formátumok és hétkezdő nap; napi költés kalkulátor és automatikus mód; a kód szétbontása (`index.html`, `style.css`, `app.js`, `data.js`).
