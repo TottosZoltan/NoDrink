@@ -1,0 +1,26 @@
+{
+ "shortcuts": [
+  {
+   "name": "Ma nem ittam",
+   "short_name": "Ma nem",
+   "url": "./?a=nodrink",
+   "icons": [
+    {
+     "src": "apple-touch-icon.png",
+     "sizes": "180x180"
+    }
+   ]
+  },
+  {
+   "name": "SOS",
+   "short_name": "SOS",
+   "url": "./?a=sos",
+   "icons": [
+    {
+     "src": "apple-touch-icon.png",
+     "sizes": "180x180"
+    }
+   ]
+  }
+ ]
+}
